@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="row align-items-center g-4">
+  <div class="col-lg-7">
+    <div class="p-4 p-md-5 bg-white rounded-3 shadow-sm border">
+      <p class="text-primary fw-semibold mb-1">Care, organized.</p>
+      <h1 class="display-6 fw-bold mb-3">Hospital Management System</h1>
+      <p class="text-muted mb-4">
+        Manage doctors, patient appointments, and medical records in one secure, role-based platform.
+        Built with Flask, Jinja2, Bootstrap, and SQLite.
+      </p>
+      <div class="d-flex gap-2 flex-wrap">
+        {% if session.get('user_id') %}
+          {% if session.get('user_role') == 'admin' %}
+            <a class="btn btn-primary" href="{{ url_for('admin.dashboard') }}">Go to Dashboard</a>
+          {% elif session.get('user_role') == 'doctor' %}
+            <a class="btn btn-primary" href="{{ url_for('doctor.dashboard') }}">Go to Dashboard</a>
+          {% else %}
+            <a class="btn btn-primary" href="{{ url_for('patient.dashboard') }}">Go to Dashboard</a>
+          {% endif %}
+        {% else %}
+          <a class="btn btn-primary" href="{{ url_for('auth.login') }}">Login</a>
+          <a class="btn btn-outline-primary" href="{{ url_for('auth.register') }}">Patient Registration</a>
+        {% endif %}
+      </div>
+      <div class="mt-3 small text-muted">
+        Step 1 foundation is live: app factory, SQLite auto-setup, base UI, and auth scaffold.
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="row g-3">
+      <div class="col-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h6 class="fw-semibold mb-1">Admin</h6>
+            <p class="text-muted small mb-0">Manage doctors, departments, users, and oversee appointments.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h6 class="fw-semibold mb-1">Doctor</h6>
+            <p class="text-muted small mb-0">Set availability, handle appointments, and record treatments.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h6 class="fw-semibold mb-1">Patient</h6>
+            <p class="text-muted small mb-0">Find doctors, book appointments, and view medical history.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
